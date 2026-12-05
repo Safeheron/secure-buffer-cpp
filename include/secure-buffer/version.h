@@ -10,7 +10,7 @@
 // or trailing comment).
 #define SECURE_BUFFER_VERSION_MAJOR 0
 #define SECURE_BUFFER_VERSION_MINOR 12
-#define SECURE_BUFFER_VERSION_PATCH 0
+#define SECURE_BUFFER_VERSION_PATCH 1
 
 // Expanded where SECURE_BUFFER_VERSION_STRING is used, so they stay defined.
 #define SECURE_BUFFER_DETAIL_STRINGIFY_IMPL(x) #x

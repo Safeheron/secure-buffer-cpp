@@ -75,6 +75,11 @@ reject(Parenthesized SECURE_BUFFER_VERSION_MAJOR
 reject(TrailingComment SECURE_BUFFER_VERSION_MINOR
        "${major}#define SECURE_BUFFER_VERSION_MINOR 1  // minor\n${patch}")
 reject(Indented SECURE_BUFFER_VERSION_PATCH "${major}${minor}  #define SECURE_BUFFER_VERSION_PATCH 0\n")
+# A second definition, indented the way clang-format indents directives inside #if: CMake would
+# read one number and the compiler, with the branch taken, another.
+reject(IndentedRedefinition SECURE_BUFFER_VERSION_MINOR "${major}${minor}${patch}"
+       "#if defined(SECURE_BUFFER_LTS)\n#  undef SECURE_BUFFER_VERSION_MINOR\n"
+       "#  define SECURE_BUFFER_VERSION_MINOR 1\n#endif\n")
 
 # Without a header given, the script reads the library's own: the same version as reading
 # include/secure-buffer/version.h directly by the rule above.

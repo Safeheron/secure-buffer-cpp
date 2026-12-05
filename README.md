@@ -97,7 +97,7 @@ include(FetchContent)
 FetchContent_Declare(
     secure-buffer
     GIT_REPOSITORY https://github.com/Safeheron/secure-buffer-cpp.git
-    GIT_TAG v0.12.0
+    GIT_TAG v0.12.1
 )
 FetchContent_MakeAvailable(secure-buffer)
 
