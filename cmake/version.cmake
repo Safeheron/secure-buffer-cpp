@@ -21,15 +21,18 @@ block(SCOPE_FOR VARIABLES PROPAGATE SECURE_BUFFER_VERSION)
     endif()
     get_filename_component(header "${header}" ABSOLUTE)
 
-    # file(STRINGS) drops the line ends, \r included. A line not starting with "#define" (a
-    # comment, an indented define) is not a definition of the version.
-    file(STRINGS "${header}" lines REGEX "^#define[ \t]+SECURE_BUFFER_VERSION_(MAJOR|MINOR|PATCH)")
+    # file(STRINGS) drops the line ends, \r included. Every #define or #undef of a version macro
+    # counts, indented or not (clang-format indents directives inside #if), so that a second
+    # definition the compiler may take stops the build instead of being skipped here. A comment
+    # line is not a directive.
+    file(STRINGS "${header}" lines
+         REGEX "^[ \t]*#[ \t]*(define|undef)[ \t]+SECURE_BUFFER_VERSION_(MAJOR|MINOR|PATCH)")
     set(numbers "")
     foreach(part MAJOR MINOR PATCH)
         set(name SECURE_BUFFER_VERSION_${part})
         set(found "")
         foreach(line IN LISTS lines)
-            if(line MATCHES "^#define[ \t]+${name}([ \t]|$)")
+            if(line MATCHES "^[ \t]*#[ \t]*(define|undef)[ \t]+${name}([ \t]|$)")
                 list(APPEND found "${line}")
             endif()
         endforeach()
